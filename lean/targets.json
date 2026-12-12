@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-003247-1AAE-PrimitiveBellExponentialGeneratingFunctions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $m\\ge 3$ and every $r\\in\\{0,\\ldots,m-1\\}$, determine an explicit closed form for the exponential generating function\n$$A_{m,r}(x)=\\sum_{n=0}^\\infty B_n^{(m,r)}\\frac{x^n}{n!}$$\nin terms of the regular hyper-Bessel solution and the hyper-Bessel functions of the second kind, as in Popov's formula for order two. Give the weights of the individual primitive sequence in the chosen basis.\n\nFor the Lean formulation, use the positive real branch and the Frobenius normalization\n$$P_{m,k}(u)=\\prod_{\\ell=1}^k(u+m\\ell)^m,\\qquad H_{m,j}(t)=\\sum_{k=0}^\\infty [u^j]\\frac{t^{u+mk}}{P_{m,k}(u)}\\qquad(t>0,\\ 0\\le j<m).$$\nHere $[u^j]$ means the coefficient of $u^j$ in the Taylor expansion at zero. The empty product equals one. The function $H_{m,0}$ is the regular solution of $(t\\,d/dt)^m f=t^m f$. The functions $H_{m,j}$ for $1\\le j<m$ are the logarithmic Frobenius solutions called hyper-Bessel functions of the second kind in the paper.\n\nSet\n$$M_{ij}=\\sum_{k=0}^\\infty [u^j]\\frac{(u+mk)^i}{P_{m,k}(u)}\\qquad(0\\le i,j<m),$$\nso that $M_{ij}$ is the $i$th Euler derivative of $H_{m,j}$ at $t=1$. Let $M[j\\leftarrow e_r]$ denote replacement of column $j$ of $M$ by the unit vector $e_r$. Establish the closed form\n$$A_{m,r}(x)=\\sum_{j=0}^{m-1}\\frac{\\det(M[j\\leftarrow e_r])}{\\det M}\\,H_{m,j}(e^x)\\qquad(x\\in\\mathbb R),$$\nincluding convergence of the series defining the functions and matrix entries, and $\\det M\\ne 0$.",
+          "title": "Exponential generating functions of the primitive m-Bell sequences",
+          "value": "Explicit weights recover each primitive generating function from the hyper-Bessel basis and extend the individual order-two Bessel formulas to every higher order."
+        },
+        "zh": {
+          "statement": "对于每个整数 $m\\ge 3$ 及每个 $r\\in\\{0,\\ldots,m-1\\}$，仿照 Popov 给出的二阶公式，用正则超贝塞尔解和第二类超贝塞尔函数写出指数生成函数\n$$A_{m,r}(x)=\\sum_{n=0}^\\infty B_n^{(m,r)}\\frac{x^n}{n!}$$\n的显式闭式，并给出各条原始序列在所选基底下的权重。\n\nLean 题面取正实分支，并采用如下 Frobenius 归一化。\n$$P_{m,k}(u)=\\prod_{\\ell=1}^k(u+m\\ell)^m,\\qquad H_{m,j}(t)=\\sum_{k=0}^\\infty [u^j]\\frac{t^{u+mk}}{P_{m,k}(u)}\\qquad(t>0,\\ 0\\le j<m).$$\n其中 $[u^j]$ 表示在零点展开的 Taylor 系数，空乘积取一。函数 $H_{m,0}$ 是 $(t\\,d/dt)^m f=t^m f$ 的正则解。对 $1\\le j<m$，函数 $H_{m,j}$ 是原文所称的第二类超贝塞尔函数，即带对数的 Frobenius 解。\n\n令\n$$M_{ij}=\\sum_{k=0}^\\infty [u^j]\\frac{(u+mk)^i}{P_{m,k}(u)}\\qquad(0\\le i,j<m),$$\n于是 $M_{ij}$ 是 $H_{m,j}$ 在 $t=1$ 处的 $i$ 阶 Euler 导数。记 $M[j\\leftarrow e_r]$ 为将 $M$ 的第 $j$ 列换成单位向量 $e_r$ 所得的矩阵。证明闭式\n$$A_{m,r}(x)=\\sum_{j=0}^{m-1}\\frac{\\det(M[j\\leftarrow e_r])}{\\det M}\\,H_{m,j}(e^x)\\qquad(x\\in\\mathbb R),$$\n并证明定义函数及矩阵元的级数收敛，且 $\\det M\\ne 0$。",
+          "title": "原始 m-Bell 序列的指数生成函数",
+          "value": "显式权重从超贝塞尔基底中逐条恢复原始序列的生成函数，把二阶贝塞尔公式推广到所有更高阶。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vencislav Popov"
+        ],
+        "locator": "Section Nine, subsection Three, Problem Nine dot Two, printed page twenty-nine.",
+        "path": "README.md",
+        "prior_credit": "Popov defined the primitive sequences, proved the order-two closed forms and the general differential equation, and identified the logarithmic Frobenius solutions. His generalized Dobinski formula gives the carrier-weighted sum of the primitive coefficients.",
+        "revision": "c7992904eccb7c1593df720b5b57bf585521aef3",
+        "sha256": "92017ffab7f9259cdf99ec4fcaf19782b1251ac85518273e106b7c6071454434"
+      },
+      "state": "preparing",
+      "target_digest": "2746684ca977bc762435eb9b8380c10c0ef58faf56e81be5bd06986521fd0bdf"
+    }
+  }
 }
