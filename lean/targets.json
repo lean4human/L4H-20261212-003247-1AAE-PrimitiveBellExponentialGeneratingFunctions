@@ -31,8 +31,8 @@
         "locator": "Section Nine, subsection Three, Problem Nine dot Two, printed page twenty-nine.",
         "path": "README.md",
         "prior_credit": "Popov defined the primitive sequences, proved the order-two closed forms and the general differential equation, and identified the logarithmic Frobenius solutions. His generalized Dobinski formula gives the carrier-weighted sum of the primitive coefficients.",
-        "revision": "c7992904eccb7c1593df720b5b57bf585521aef3",
-        "sha256": "92017ffab7f9259cdf99ec4fcaf19782b1251ac85518273e106b7c6071454434"
+        "revision": "4c5f31cb9ee308596bd24e0df4b3a78157e5d7cf",
+        "sha256": "fc2e713517c89ffa9375d75f50dc216d7978cb06ae073c7eec4b8f1c7dceb1d8"
       },
       "state": "preparing",
       "target_digest": "2746684ca977bc762435eb9b8380c10c0ef58faf56e81be5bd06986521fd0bdf"
