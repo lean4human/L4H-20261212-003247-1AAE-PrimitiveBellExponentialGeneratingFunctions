@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=3 进入定理，m=2 是原文用于类比的已知情形。没有关于 m 的上界或额外整除条件。",
+      "clause": "order",
+      "conclusion": "固定任意 m≥3 后，同时要求基底可求和、矩阵元可求和、行列式非零及逐原始序列等式。",
+      "definitions": "m 是递推阶数、Frobenius 分母中的指数和有限矩阵的阶数，三处使用同一个自然数。",
+      "dependencies": "阶数约束跟随 Problem 9.2 与 Remark 7.9。成文中的二阶例子帮助解释权重的含义。",
+      "hypotheses": "3 ≤ m 是外层的唯一阶数前提。任何满足此不等式的整数都能唯一对应一个自然数。",
+      "nonvacuity": "m=3 时已有三个指标，各原始初值与递推都可实现。源文表 7 在印刷页 23 列出了这三条序列。",
+      "quantifiers": "外层 ∀ (m : ℕ) 覆盖每个整数 m≥3。源码的所有定义和四项结论都处于这个量词及其蕴含之下。",
+      "scope_and_credit": "Popov v1 印刷页 29 §9.3 Problem 9.2 明说 “when m ≥ 3”。印刷页 25 Remark 7.9 采用同一下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=m−1 是最后一项初值。递推从 n=0 起给出 a(m)=a(0)，k=n 时因子 m^0=1。",
+      "clause": "primitive-data",
+      "conclusion": "任何满足两项前提的 a 都是 B^(m,r)。按 n+m 递推唯一确定后项，因此对满足前提的 a 作全称量化与逐条原始序列等价。",
+      "definitions": "if n = r.val then 1 else 0 实现 δₙᵣ。Finset.range (n + 1) 给出闭区间 0≤k≤n，Nat.choose n k 给出二项系数。",
+      "dependencies": "原文引言 (1.2) 与其后单位初值定义已经足够。Corollary 7.4(i) 还给出剩余类行和的识别。",
+      "hypotheses": "初值与整段递推均为蕴含前提。范围内 k≤n，Nat 的减法 n−k 与原式的非负指数一致。",
+      "nonvacuity": "按指标强归纳可构造自然数值解，因为右侧只取 k≤n<n+m 且各项非负。相同归纳证明唯一性。",
+      "quantifiers": "对每个 r : Fin m 以及每条 a : ℕ → ℕ 检验前提。初值前提量化所有 n<m，递推前提量化每个自然数 n。",
+      "scope_and_credit": "初值及递推归于 Popov v1 印刷页 2，第 91–106 行。印刷页 22 Corollary 7.4(i) 补充原始序列的组合解释。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 时乘积为 1，对应 (log t)^j/j!。j=0 时分母 Pₘₖ(0)=m^(mk)(k!)^m，得正则载体 C₀。",
+      "clause": "frobenius-basis",
+      "conclusion": "basis j x 等于 Hₘⱼ(e^x)。参数级数的 Euler 方程余项为 u^m t^u，取 j<m 消去余项，故这些确是方程的 Frobenius 解。",
+      "definitions": "frequency 是 u+mk。range k 内 l+1 从 1 到 k，分母各因子为 (u+m(l+1))^m。iteratedDeriv 除以 j! 取零点 Taylor 系数。",
+      "dependencies": "参数移位恒等式 (u+mk)^m/Pₘₖ(u)=1/Pₘ,ₖ₋₁(u) 对 k≥1 成立。局部一致收敛支持逐项取系数与 Euler 导数。",
+      "hypotheses": "m≥3 使每个分母在 u=0 附近非零，可在该邻域用实解析 Taylor 系数。正实分支把 t^(u+mk) 化为 exp((u+mk)x)。",
+      "nonvacuity": "t→0⁺ 时各 Hₘⱼ 的领先项为不同次数的 log t 多项式，高 k 项趋零。最高非零系数可判定线性无关。",
+      "quantifiers": "以 j : Fin m 表示 0≤j<m，对每个 k : ℕ 及实数 x 定义项，再对所有 k 求和。t=e^x 覆盖整个正实轴。",
+      "scope_and_credit": "正则解见 Popov v1 印刷页 23–24 Propositions 7.5–7.6，对数解类别见印刷页 25 Remark 7.9。显式归一化由冻结题面给出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i=0 是函数值。k=0 项为 [u^j]u^i，在 i=j 时等于 1，在其他情况下等于 0。",
+      "clause": "initial-matrix",
+      "conclusion": "initial i j 给出第 j 个基底解在 t=1 的第 i 阶 Euler 导数。由 d/dx=t d/dt，亦即复合基底在 x=0 的普通初值。",
+      "definitions": "initialTerm 的分子为 (u+mk)^i，分母与基底一致。Matrix.of 保存以 i 为行、j 为列的求和结果。",
+      "dependencies": "逐项求导带来 (u+mk)^i，且 x=0 时指数因子变成 1。矩阵定义和求和前提见 Target.lean 第 12–17、23 行。",
+      "hypotheses": "取导数的位置固定为 x=0，即 t=1。参数函数在 u=0 附近解析，级数在 x=0 附近可逐项作有限阶导数。",
+      "nonvacuity": "t=1 是微分方程的正则点。各个基底解在此具有 m 个初值分量，可组成 Cramer 系统。",
+      "quantifiers": "每个 i,j : Fin m 都产生一个初值矩阵元。i 索引 Euler 导数阶数，j 索引取 Taylor 系数的参数阶数。",
+      "scope_and_credit": "Popov v1 命题 7.5 的变量代换确立 Euler 导数。定理 3.1 在 x=0、t=1 处匹配初值，给出低阶先例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首列 j=0、末列 j=m−1 及两端 r 使用同一规则。单位向量沿行索引取值，与初值 δᵢᵣ 一致。",
+      "clause": "weights",
+      "conclusion": "weight r j 是 M w=eᵣ 的第 j 个分量。公式由给定级数的数值和有限行列式组成，可直接确定每一个权重。",
+      "definitions": "仅在 column=j 时使用单位向量分量 if i=r then 1 else 0，其余列取 initial i column，所得行列式除以 det initial。",
+      "dependencies": "Cramer 公式用初值矩阵及单位初值。其权重与定理 7.8 的载体值 Cᵣ(1) 来自不同的线性组合。",
+      "hypotheses": "替换列的定义适用于全部 r,j。行列式非零由同一命题单独断言，保证该实数除法给出 Cramer 权重。",
+      "nonvacuity": "初值矩阵对应一组线性无关的 ODE 解，唯一性使其可逆，每个 eᵣ 因而给出一组唯一的系数。",
+      "quantifiers": "每个原始序列指标 r 与每个基底指标 j 都有一个实权重。矩阵的行 i 和列 column 同属 Fin m。",
+      "scope_and_credit": "Popov v1 定理 3.1 给出低阶的初值匹配与显式权重，Remark 7.9 询问高阶的逐序列权重。行列式表达式是冻结形式化的选择。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0 与 x<0 都落在量词内。k=0 只有空乘积的一项，t=0 不属于题面规定的正实分支。",
+      "clause": "basis-summability",
+      "conclusion": "对每个 x 的无穷基底和都有收敛保证。Cauchy 估计给出阶乘衰减，即便指数随 k 增长仍绝对收敛。",
+      "definitions": "basisTerm 是参数 Taylor 系数作用于指数与分母之商，Summable 明确要求用于 basis 的同一列项可求和。",
+      "dependencies": "取 x 的复紧集可统一控制指数。对 x 加有限阶导数只增多项式因子，支持基底和初值间的解析对应。",
+      "hypotheses": "收敛只使用 m≥3 与 j<m，完全独立于 r、a 及其递推。取固定小圆 |u|≤m/2 可避开分母零点。",
+      "nonvacuity": "因 |u+mℓ|≥mℓ/2，项受常数乘 exp(mk|x|)/((m/2)^(mk)(k!)^m 控制，可用比值判别。",
+      "quantifiers": "所有 j : Fin m、x : ℝ 上都要求 k : ℕ 的基底项 Summable。任意正实 t 对应实数 x=log t。",
+      "scope_and_credit": "Popov v1 命题 7.6 给出 j=0 的正则级数。其余列的显式级数及可求和性属于冻结归一化的解析内容。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i=0 与 j=0 也要求收敛。k=0 项是 [u^j]u^i，涵盖 i=j=0 的常数 1。",
+      "clause": "matrix-summability",
+      "conclusion": "矩阵元中的级数各自收敛，因此初值矩阵与由其形成的有限行列式有明确的实数值。",
+      "definitions": "Summable (initialTerm i j) 正是 Matrix.of 内第 i 行第 j 列使用的同一实数项族。",
+      "dependencies": "参数系数估计与基底项共用分母。自然数求和进入实矩阵后，Cramer 公式只用有限行列式。",
+      "hypotheses": "在固定的参数小圆上避开分母零点。i 受 Fin m 限制，(u+mk)^i 只提供 k 的固定次数多项式因子。",
+      "nonvacuity": "阶乘幂下界吸收 (1+k)^i 增长，Cauchy 系数界额外的半径负幂与 k 无关。",
+      "quantifiers": "矩阵每一对有限指标 i,j 都要求对全部自然数 k 求和收敛，此断言独立于 x 和原始序列。",
+      "scope_and_credit": "Popov v1 定理 7.8 展示正则函数的 Maclaurin 系数级数。全部初值矩阵元的可求和性是冻结题面的明确要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t=0 是用来区分对数领先项的奇点，评价初值矩阵的点是 t=1，可应用常点初值唯一性。",
+      "clause": "nonzero-determinant",
+      "conclusion": "Matrix.det initial ≠ 0 与题面的 det M≠0 完全一致，保证各替换列公式有共同的非零分母。",
+      "definitions": "Matrix.det initial 作用于由所有 i,j 的求和确定的初值矩阵，行是导数阶数，列是归一化基底。",
+      "dependencies": "依赖逐项求导、Frobenius 解的独立性和线性 ODE 初值唯一性。非零结论由命题承担，未作为输入条件。",
+      "hypotheses": "初值点 x=0 是方程 A^(m)=exp(mx) A 的常点。基底已由 t→0⁺ 的对数领先项证明线性无关。",
+      "nonvacuity": "若有列向量非平凡核，所得基底组合在 x=0 的前 m 个初值为零。ODE 唯一性迫使它恒零，违背基底独立性。",
+      "quantifiers": "对每个 m≥3，外层合取断言一个 m 阶实矩阵的行列式非零，对 r 或序列 a 无附加前提。",
+      "scope_and_credit": "Popov v1 Remark 7.9 给出 m 维和对数解背景。定理 3.1 的 Wronskian 恒等式只是二阶的先例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0 时 n=0 给出 a₀，n>0 项为零，右边的初值由 M w=eᵣ 保证，依 r=0 与否分别为 1 或 0。",
+      "clause": "primitive-egf",
+      "conclusion": "HasSum 同时给出指数生成函数级数的收敛和指定值，故对每条原始序列给出了同一归一化下的显式闭式。",
+      "definitions": "左侧把 a(n) 和 n! 转成实数并乘 x^n/n!。右侧 Finset.univ 给出 m 个 Cramer 权重乘复合基底的有限和。",
+      "dependencies": "使用命题 7.5 的 x 与 t 的关系、基底解和矩阵初值。数列递推的唯一性识别整函数的 Maclaurin 系数。",
+      "hypotheses": "前提仅为 r 的单位初值及 Popov 的全段递推。三个基底与矩阵的解析结论是外层合取，由定理提供。",
+      "nonvacuity": "复合基底在 x 的复紧集上正规收敛，得到整函数。配成指定初值后，ODE 与乘积求导强制其 Taylor 导数按原递推，故可在所有实 x 求和。",
+      "quantifiers": "每个 m≥3、r : Fin m 及满足两项前提的 a，在每个 x : ℝ 上都取得 HasSum，右侧遍历全部 j : Fin m。",
+      "scope_and_credit": "Popov v1 Problem 9.2 明确要求 individual primitive；Remark 7.9 要求各自权重。Theorem 7.8 只提供一个载体加权组合的背景。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dece74cdb20382810da9f39a599bd145cf0266825b9163cce9f119eef224396f",
+  "repository": "lean4human/L4H-20261212-003247-1AAE-PrimitiveBellExponentialGeneratingFunctions",
+  "reviewer_operation": "site-review-ejxWzUqB99PBXuS7xR__7JAH5Xz9gf42-TULT4MOxm8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定清单所列原文转写在首页给出作者、v1 和日期。第 29 页第 9.2 问提供阶数、逐原始序列及第二类超贝塞尔表示的要求。第 25 页注记 7.9 指明显式权重和对数解，且回指第 4–5 页的二阶公式。第 2 页定义全部数列条件，第 22 页推论 7.4 交代原始序列的存在及组合识别，第 23–24 页的命题 7.5–7.6 给出方程和正则解。第 24–25 页定理 7.8 的载体加权和只支持背景和已有成果的署名。上述定位足以复核冻结目标的数学内容及原题归属。日期范围为固定 v1 的发表时点。",
+  "source_digest": "fc2e713517c89ffa9375d75f50dc216d7978cb06ae073c7eec4b8f1c7dceb1d8",
+  "target_id": "proposition"
+}

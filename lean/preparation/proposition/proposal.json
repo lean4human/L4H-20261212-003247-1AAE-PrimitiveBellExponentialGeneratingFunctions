@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $m\\ge 3$ and every $r\\in\\{0,\\ldots,m-1\\}$, determine an explicit closed form for the exponential generating function\n$$A_{m,r}(x)=\\sum_{n=0}^\\infty B_n^{(m,r)}\\frac{x^n}{n!}$$\nin terms of the regular hyper-Bessel solution and the hyper-Bessel functions of the second kind, as in Popov's formula for order two. Give the weights of the individual primitive sequence in the chosen basis.",
+      "id": "order",
+      "lean_fragment": "  ∀ (m : ℕ), 3 ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The primitive sequence has the following initial values and recurrence.\n$$B_n^{(m,r)}=\\delta_{n,r}\\quad(0\\le n<m),\\qquad B_{n+m}^{(m,r)}=\\sum_{k=0}^n\\binom{n}{k}m^{n-k}B_k^{(m,r)}\\quad(n\\ge 0).$$",
+      "id": "primitive-data",
+      "lean_fragment": "  ∀ (r : Fin m) (a : ℕ → ℕ),\n    (∀ n, n < m → a n = (if n = r.val then 1 else 0)) →\n    (∀ n, a (n + m) = Finset.sum (Finset.range (n + 1))\n      (fun k => Nat.choose n k * m ^ (n - k) * a k)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the Lean formulation, use the positive real branch and the Frobenius normalization\n$$P_{m,k}(u)=\\prod_{\\ell=1}^k(u+m\\ell)^m,\\qquad H_{m,j}(t)=\\sum_{k=0}^\\infty [u^j]\\frac{t^{u+mk}}{P_{m,k}(u)}\\qquad(t>0,\\ 0\\le j<m).$$\nHere $[u^j]$ means the coefficient of $u^j$ in the Taylor expansion at zero. The empty product equals one. The function $H_{m,0}$ is the regular solution of $(t\\,d/dt)^m f=t^m f$. The functions $H_{m,j}$ for $1\\le j<m$ are the logarithmic Frobenius solutions called hyper-Bessel functions of the second kind in the paper.",
+      "id": "frobenius-basis",
+      "lean_fragment": "  let frequency : ℕ → ℝ → ℝ := fun k u => u + (m : ℝ) * (k : ℝ)\n  let denominator : ℕ → ℝ → ℝ := fun k u =>\n    Finset.prod (Finset.range k) (fun l => frequency (l + 1) u ^ m)\n  let parameterCoeff : ℕ → (ℝ → ℝ) → ℝ := fun j g =>\n    iteratedDeriv j g 0 / (Nat.factorial j : ℝ)\n  let basisTerm : Fin m → ℕ → ℝ → ℝ := fun j k x =>\n    parameterCoeff j.val (fun u => Real.exp (frequency k u * x) / denominator k u)\n  let initialTerm : Fin m → Fin m → ℕ → ℝ := fun i j k =>\n    parameterCoeff j.val (fun u => frequency k u ^ i.val / denominator k u)\n  let basis : Fin m → ℝ → ℝ := fun j x =>\n    tsum (fun k => basisTerm j k x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set\n$$M_{ij}=\\sum_{k=0}^\\infty [u^j]\\frac{(u+mk)^i}{P_{m,k}(u)}\\qquad(0\\le i,j<m),$$\nso that $M_{ij}$ is the $i$th Euler derivative of $H_{m,j}$ at $t=1$. Let $M[j\\leftarrow e_r]$ denote replacement of column $j$ of $M$ by the unit vector $e_r$. Establish the closed form",
+      "id": "initial-matrix",
+      "lean_fragment": "  let initialTerm : Fin m → Fin m → ℕ → ℝ := fun i j k =>\n    parameterCoeff j.val (fun u => frequency k u ^ i.val / denominator k u)\n  let basis : Fin m → ℝ → ℝ := fun j x =>\n    tsum (fun k => basisTerm j k x)\n  let initial : Matrix (Fin m) (Fin m) ℝ :=\n    Matrix.of (fun i j => tsum (initialTerm i j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "so that $M_{ij}$ is the $i$th Euler derivative of $H_{m,j}$ at $t=1$. Let $M[j\\leftarrow e_r]$ denote replacement of column $j$ of $M$ by the unit vector $e_r$. Establish the closed form\n$$A_{m,r}(x)=\\sum_{j=0}^{m-1}\\frac{\\det(M[j\\leftarrow e_r])}{\\det M}\\,H_{m,j}(e^x)\\qquad(x\\in\\mathbb R),$$",
+      "id": "weights",
+      "lean_fragment": "  let weight : Fin m → Fin m → ℝ := fun r j =>\n    Matrix.det (Matrix.of (fun (i column : Fin m) =>\n      if column = j then (if i = r then (1 : ℝ) else 0) else initial i column)) /\n      Matrix.det initial",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A_{m,r}(x)=\\sum_{j=0}^{m-1}\\frac{\\det(M[j\\leftarrow e_r])}{\\det M}\\,H_{m,j}(e^x)\\qquad(x\\in\\mathbb R),$$\nincluding convergence of the series defining the functions and matrix entries, and $\\det M\\ne 0$.",
+      "id": "basis-summability",
+      "lean_fragment": "  (∀ (j : Fin m) (x : ℝ), Summable (fun k => basisTerm j k x)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$M_{ij}=\\sum_{k=0}^\\infty [u^j]\\frac{(u+mk)^i}{P_{m,k}(u)}\\qquad(0\\le i,j<m),$$\nso that $M_{ij}$ is the $i$th Euler derivative of $H_{m,j}$ at $t=1$. Let $M[j\\leftarrow e_r]$ denote replacement of column $j$ of $M$ by the unit vector $e_r$. Establish the closed form\n$$A_{m,r}(x)=\\sum_{j=0}^{m-1}\\frac{\\det(M[j\\leftarrow e_r])}{\\det M}\\,H_{m,j}(e^x)\\qquad(x\\in\\mathbb R),$$\nincluding convergence of the series defining the functions and matrix entries, and $\\det M\\ne 0$.",
+      "id": "matrix-summability",
+      "lean_fragment": "  (∀ (i j : Fin m), Summable (initialTerm i j)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "including convergence of the series defining the functions and matrix entries, and $\\det M\\ne 0$.",
+      "id": "nonzero-determinant",
+      "lean_fragment": "  Matrix.det initial ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set\n$$M_{ij}=\\sum_{k=0}^\\infty [u^j]\\frac{(u+mk)^i}{P_{m,k}(u)}\\qquad(0\\le i,j<m),$$\nso that $M_{ij}$ is the $i$th Euler derivative of $H_{m,j}$ at $t=1$. Let $M[j\\leftarrow e_r]$ denote replacement of column $j$ of $M$ by the unit vector $e_r$. Establish the closed form\n$$A_{m,r}(x)=\\sum_{j=0}^{m-1}\\frac{\\det(M[j\\leftarrow e_r])}{\\det M}\\,H_{m,j}(e^x)\\qquad(x\\in\\mathbb R),$$\nincluding convergence of the series defining the functions and matrix entries, and $\\det M\\ne 0$.",
+      "id": "primitive-egf",
+      "lean_fragment": "  ∀ (r : Fin m) (a : ℕ → ℕ),\n    (∀ n, n < m → a n = (if n = r.val then 1 else 0)) →\n    (∀ n, a (n + m) = Finset.sum (Finset.range (n + 1))\n      (fun k => Nat.choose n k * m ^ (n - k) * a k)) →\n    ∀ x : ℝ, HasSum (fun n : ℕ => (a n : ℝ) * x ^ n / (Nat.factorial n : ℝ))\n      (Finset.sum Finset.univ (fun j : Fin m => weight r j * basis j x))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4c5f31cb9ee308596bd24e0df4b3a78157e5d7cf",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target fixes a positive-real Frobenius normalization and specifies each primitive exponential generating function by Cramer determinants of the initial-value matrix. It also requires convergence of the defining sums and invertibility of that matrix.",
+      "credit": "Vencislav Popov, arXiv:2608.12011v1, 12 August 2026, posed Problem 9.2 in §9.3 and asked for the individual weights in Remark 7.9. The preprint defines the primitive sequences, gives the second-order formulas and the higher-order equation, and identifies its regular and logarithmic solutions.",
+      "motivation": "The m-fold binomial recurrence leads to a differential equation. For order two, Popov determined the two primitive generating functions by matching initial values in a modified Bessel basis. The higher-order question asks for the individual generating functions in a logarithmic Frobenius basis.",
+      "statement": "For every integer $m\\ge 3$ and every $r\\in\\{0,\\ldots,m-1\\}$, determine an explicit closed form for the exponential generating function\n$$A_{m,r}(x)=\\sum_{n=0}^\\infty B_n^{(m,r)}\\frac{x^n}{n!}$$\nin terms of the regular hyper-Bessel solution and the hyper-Bessel functions of the second kind, as in Popov's formula for order two. Give the weights of the individual primitive sequence in the chosen basis.\n\nFor the Lean formulation, use the positive real branch and the Frobenius normalization\n$$P_{m,k}(u)=\\prod_{\\ell=1}^k(u+m\\ell)^m,\\qquad H_{m,j}(t)=\\sum_{k=0}^\\infty [u^j]\\frac{t^{u+mk}}{P_{m,k}(u)}\\qquad(t>0,\\ 0\\le j<m).$$\nHere $[u^j]$ means the coefficient of $u^j$ in the Taylor expansion at zero. The empty product equals one. The function $H_{m,0}$ is the regular solution of $(t\\,d/dt)^m f=t^m f$. The functions $H_{m,j}$ for $1\\le j<m$ are the logarithmic Frobenius solutions called hyper-Bessel functions of the second kind in the paper.\n\nSet\n$$M_{ij}=\\sum_{k=0}^\\infty [u^j]\\frac{(u+mk)^i}{P_{m,k}(u)}\\qquad(0\\le i,j<m),$$\nso that $M_{ij}$ is the $i$th Euler derivative of $H_{m,j}$ at $t=1$. Let $M[j\\leftarrow e_r]$ denote replacement of column $j$ of $M$ by the unit vector $e_r$. Establish the closed form\n$$A_{m,r}(x)=\\sum_{j=0}^{m-1}\\frac{\\det(M[j\\leftarrow e_r])}{\\det M}\\,H_{m,j}(e^x)\\qquad(x\\in\\mathbb R),$$\nincluding convergence of the series defining the functions and matrix entries, and $\\det M\\ne 0$.",
+      "title": "Exponential generating functions of the primitive m-Bell sequences"
+    },
+    "zh": {
+      "contribution": "冻结目标固定正实分支和 Frobenius 归一化，用初值矩阵的 Cramer 行列式给出各条原始序列的指数生成函数，并要求相应级数收敛及矩阵可逆。",
+      "credit": "Vencislav Popov 在 2026 年 8 月 12 日的 arXiv:2608.12011v1 第 9.3 节第 9.2 问提出闭式问题，在注记 7.9 追问各条原始序列的权重。该稿给出了原始序列的定义、二阶公式、高阶微分方程及其正则解和对数解的类型。",
+      "motivation": "迭代二项递推可化为常微分方程。Popov 的二阶公式通过匹配初值，给出两条原始序列在修正贝塞尔基底下的权重。高阶问题要求在含对数解的 Frobenius 基底下逐条求出生成函数。",
+      "statement": "对于每个整数 $m\\ge 3$ 及每个 $r\\in\\{0,\\ldots,m-1\\}$，仿照 Popov 给出的二阶公式，用正则超贝塞尔解和第二类超贝塞尔函数写出指数生成函数\n$$A_{m,r}(x)=\\sum_{n=0}^\\infty B_n^{(m,r)}\\frac{x^n}{n!}$$\n的显式闭式，并给出各条原始序列在所选基底下的权重。\n\nLean 题面取正实分支，并采用如下 Frobenius 归一化。\n$$P_{m,k}(u)=\\prod_{\\ell=1}^k(u+m\\ell)^m,\\qquad H_{m,j}(t)=\\sum_{k=0}^\\infty [u^j]\\frac{t^{u+mk}}{P_{m,k}(u)}\\qquad(t>0,\\ 0\\le j<m).$$\n其中 $[u^j]$ 表示在零点展开的 Taylor 系数，空乘积取一。函数 $H_{m,0}$ 是 $(t\\,d/dt)^m f=t^m f$ 的正则解。对 $1\\le j<m$，函数 $H_{m,j}$ 是原文所称的第二类超贝塞尔函数，即带对数的 Frobenius 解。\n\n令\n$$M_{ij}=\\sum_{k=0}^\\infty [u^j]\\frac{(u+mk)^i}{P_{m,k}(u)}\\qquad(0\\le i,j<m),$$\n于是 $M_{ij}$ 是 $H_{m,j}$ 在 $t=1$ 处的 $i$ 阶 Euler 导数。记 $M[j\\leftarrow e_r]$ 为将 $M$ 的第 $j$ 列换成单位向量 $e_r$ 所得的矩阵。证明闭式\n$$A_{m,r}(x)=\\sum_{j=0}^{m-1}\\frac{\\det(M[j\\leftarrow e_r])}{\\det M}\\,H_{m,j}(e^x)\\qquad(x\\in\\mathbb R),$$\n并证明定义函数及矩阵元的级数收敛，且 $\\det M\\ne 0$。",
+      "title": "原始 m-Bell 序列的指数生成函数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-003247-1AAE-PrimitiveBellExponentialGeneratingFunctions",
+  "review_scope": {
+    "boundary_cases": "核对 m=3、r 与 j 的两端、n=0 和 n=m−1、递推和中的 k=n、Frobenius 的 k=0 空乘积、i=j=0 和 x=0。t=0 用于识别对数渐近，位于正实表示的定义域之外。",
+    "correspondence": {
+      "conclusion": "基底和矩阵元级数均可求和，初值矩阵非奇异，每个原始序列的 EGF 在整个实轴以指定的有限基底组合为和。",
+      "correspondence": "用 t=exp x 拉回复合基底。Euler 导数在 t=1 化为 x=0 处的普通导数，矩阵行列索引及单位向量与初值匹配。",
+      "definitions": "引言式 (1.2) 及单位初值定义原始序列。冻结题面把参数 Taylor 系数用于 Frobenius 基底和初值矩阵，以替换列的行列式比定义权重。",
+      "hypotheses": "每个自然数 m≥3、每个 r∈Fin m，以及所有自然数值且满足单位初值和递推的序列。原文的每条原始序列由这些条件唯一确定。",
+      "reviewer": "site-review-ejxWzUqB99PBXuS7xR__7JAH5Xz9gf42-TULT4MOxm8",
+      "scope": "对照固定 v1 的原问题及其紧邻的定义、先例和已知结果。冻结题面选定的正实分支和归一化实现原问题所要求的一组显式权重。",
+      "source_statement": "Popov v1 的 §9.3 Problem 9.2（印刷页 29）求 m≥3 时每条原始 m-Bell 序列的闭式。Remark 7.9（印刷页 25）明确提出对数解的显式权重。"
+    },
+    "dependencies": "原文引言 (1.2)、Theorem 3.1、Corollary 7.4、Propositions 7.5–7.6、Theorem 7.8、Remark 7.9 与 Problem 9.2。数学对应使用 Frobenius 参数移位、比值与 Cauchy 估计、ODE 唯一性和 Cramer 法则。",
+    "domains": "m,n,k,ℓ 为自然数，r,i,j 为 0 起的有限索引。a 为自然数值序列，指数生成函数、权重、矩阵、参数 u 和变量 x 使用实数，t>0。",
+    "nonvacuity": "单位初值和逐项递推构造唯一的自然数值序列。参数零点附近分母有界离零，阶乘衰减支撑基底与矩阵解析，常点初值映射给出可用的 Cramer 系统。",
+    "preparer": "site-publication-4c5f31cb9ee308596bd24e0df4b3a78157e5d7cf",
+    "reviewer": "site-review-ejxWzUqB99PBXuS7xR__7JAH5Xz9gf42-TULT4MOxm8",
+    "source_sha256": "fc2e713517c89ffa9375d75f50dc216d7978cb06ae073c7eec4b8f1c7dceb1d8",
+    "target_digest": "2746684ca977bc762435eb9b8380c10c0ef58faf56e81be5bd06986521fd0bdf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vencislav Popov"
+    ],
+    "locator": "Section Nine, subsection Three, Problem Nine dot Two, printed page twenty-nine.",
+    "path": "README.md",
+    "prior_credit": "Popov defined the primitive sequences, proved the order-two closed forms and the general differential equation, and identified the logarithmic Frobenius solutions. His generalized Dobinski formula gives the carrier-weighted sum of the primitive coefficients.",
+    "revision": "4c5f31cb9ee308596bd24e0df4b3a78157e5d7cf",
+    "sha256": "fc2e713517c89ffa9375d75f50dc216d7978cb06ae073c7eec4b8f1c7dceb1d8"
+  },
+  "source_digest": "fc2e713517c89ffa9375d75f50dc216d7978cb06ae073c7eec4b8f1c7dceb1d8",
+  "sources": {
+    "README.md": {
+      "sha256": "fc2e713517c89ffa9375d75f50dc216d7978cb06ae073c7eec4b8f1c7dceb1d8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ), 3 ≤ m →\n  let frequency : ℕ → ℝ → ℝ := fun k u => u + (m : ℝ) * (k : ℝ)\n  let denominator : ℕ → ℝ → ℝ := fun k u =>\n    Finset.prod (Finset.range k) (fun l => frequency (l + 1) u ^ m)\n  let parameterCoeff : ℕ → (ℝ → ℝ) → ℝ := fun j g =>\n    iteratedDeriv j g 0 / (Nat.factorial j : ℝ)\n  let basisTerm : Fin m → ℕ → ℝ → ℝ := fun j k x =>\n    parameterCoeff j.val (fun u => Real.exp (frequency k u * x) / denominator k u)\n  let initialTerm : Fin m → Fin m → ℕ → ℝ := fun i j k =>\n    parameterCoeff j.val (fun u => frequency k u ^ i.val / denominator k u)\n  let basis : Fin m → ℝ → ℝ := fun j x =>\n    tsum (fun k => basisTerm j k x)\n  let initial : Matrix (Fin m) (Fin m) ℝ :=\n    Matrix.of (fun i j => tsum (initialTerm i j))\n  let weight : Fin m → Fin m → ℝ := fun r j =>\n    Matrix.det (Matrix.of (fun (i column : Fin m) =>\n      if column = j then (if i = r then (1 : ℝ) else 0) else initial i column)) /\n      Matrix.det initial\n  (∀ (j : Fin m) (x : ℝ), Summable (fun k => basisTerm j k x)) ∧\n  (∀ (i j : Fin m), Summable (initialTerm i j)) ∧\n  Matrix.det initial ≠ 0 ∧\n  ∀ (r : Fin m) (a : ℕ → ℕ),\n    (∀ n, n < m → a n = (if n = r.val then 1 else 0)) →\n    (∀ n, a (n + m) = Finset.sum (Finset.range (n + 1))\n      (fun k => Nat.choose n k * m ^ (n - k) * a k)) →\n    ∀ x : ℝ, HasSum (fun n : ℕ => (a n : ℝ) * x ^ n / (Nat.factorial n : ℝ))\n      (Finset.sum Finset.univ (fun j : Fin m => weight r j * basis j x))\n",
+    "state": "preparing",
+    "target_digest": "2746684ca977bc762435eb9b8380c10c0ef58faf56e81be5bd06986521fd0bdf"
+  },
+  "target_id": "proposition"
+}

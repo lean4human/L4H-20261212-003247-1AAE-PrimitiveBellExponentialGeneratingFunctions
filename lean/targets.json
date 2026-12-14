@@ -24,6 +24,30 @@
           "value": "显式权重从超贝塞尔基底中逐条恢复原始序列的生成函数，把二阶贝塞尔公式推广到所有更高阶。"
         }
       },
+      "review": {
+        "boundary_cases": "核对 m=3、r 与 j 的两端、n=0 和 n=m−1、递推和中的 k=n、Frobenius 的 k=0 空乘积、i=j=0 和 x=0。t=0 用于识别对数渐近，位于正实表示的定义域之外。",
+        "correspondence": {
+          "conclusion": "基底和矩阵元级数均可求和，初值矩阵非奇异，每个原始序列的 EGF 在整个实轴以指定的有限基底组合为和。",
+          "correspondence": "用 t=exp x 拉回复合基底。Euler 导数在 t=1 化为 x=0 处的普通导数，矩阵行列索引及单位向量与初值匹配。",
+          "definitions": "引言式 (1.2) 及单位初值定义原始序列。冻结题面把参数 Taylor 系数用于 Frobenius 基底和初值矩阵，以替换列的行列式比定义权重。",
+          "hypotheses": "每个自然数 m≥3、每个 r∈Fin m，以及所有自然数值且满足单位初值和递推的序列。原文的每条原始序列由这些条件唯一确定。",
+          "reviewer": "site-review-ejxWzUqB99PBXuS7xR__7JAH5Xz9gf42-TULT4MOxm8",
+          "scope": "对照固定 v1 的原问题及其紧邻的定义、先例和已知结果。冻结题面选定的正实分支和归一化实现原问题所要求的一组显式权重。",
+          "source_statement": "Popov v1 的 §9.3 Problem 9.2（印刷页 29）求 m≥3 时每条原始 m-Bell 序列的闭式。Remark 7.9（印刷页 25）明确提出对数解的显式权重。"
+        },
+        "dependencies": "原文引言 (1.2)、Theorem 3.1、Corollary 7.4、Propositions 7.5–7.6、Theorem 7.8、Remark 7.9 与 Problem 9.2。数学对应使用 Frobenius 参数移位、比值与 Cauchy 估计、ODE 唯一性和 Cramer 法则。",
+        "domains": "m,n,k,ℓ 为自然数，r,i,j 为 0 起的有限索引。a 为自然数值序列，指数生成函数、权重、矩阵、参数 u 和变量 x 使用实数，t>0。",
+        "evidence": {
+          "audit_sha256": "68695eacc99d0d3d080bfbaf522b2a9f975a9bc02422e9c2b3066b3716e1e22d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dece74cdb20382810da9f39a599bd145cf0266825b9163cce9f119eef224396f"
+        },
+        "nonvacuity": "单位初值和逐项递推构造唯一的自然数值序列。参数零点附近分母有界离零，阶乘衰减支撑基底与矩阵解析，常点初值映射给出可用的 Cramer 系统。",
+        "preparer": "site-publication-4c5f31cb9ee308596bd24e0df4b3a78157e5d7cf",
+        "reviewer": "site-review-ejxWzUqB99PBXuS7xR__7JAH5Xz9gf42-TULT4MOxm8",
+        "source_sha256": "fc2e713517c89ffa9375d75f50dc216d7978cb06ae073c7eec4b8f1c7dceb1d8",
+        "target_digest": "2746684ca977bc762435eb9b8380c10c0ef58faf56e81be5bd06986521fd0bdf"
+      },
       "source": {
         "authors": [
           "Vencislav Popov"
@@ -34,7 +58,7 @@
         "revision": "4c5f31cb9ee308596bd24e0df4b3a78157e5d7cf",
         "sha256": "fc2e713517c89ffa9375d75f50dc216d7978cb06ae073c7eec4b8f1c7dceb1d8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2746684ca977bc762435eb9b8380c10c0ef58faf56e81be5bd06986521fd0bdf"
     }
   }
